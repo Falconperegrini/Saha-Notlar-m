@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Saha Notları — Uluslararası Proje Gözlemleri</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Source+Serif+4:ital,wght@0,400;0,500;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F0EDE3;
+  --paper-deep:#E7E2D3;
+  --ink:#20272E;
+  --ink-soft:#4B5560;
+  --navy:#233C55;
+  --brick:#9C4630;
+  --brass:#A9823C;
+  --line:#c9c1ab;
+  --radius:2px;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:'Source Serif 4', serif;
+  line-height:1.6;
+}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto;}
+  *{animation-duration:0.01ms !important; transition-duration:0.01ms !important;}
+}
+
+a{color:var(--navy);}
+a:focus-visible, button:focus-visible{outline:2px solid var(--brick); outline-offset:3px;}
+
+/* texture backdrop */
+body::before{
+  content:"";
+  position:fixed; inset:0;
+  background-image:
+    linear-gradient(var(--line) 1px, transparent 1px);
+  background-size: 100% 42px;
+  opacity:0.05;
+  pointer-events:none;
+  z-index:0;
+}
+
+.wrap{max-width:920px; margin:0 auto; padding:0 28px; position:relative; z-index:1;}
+
+/* ===== Masthead ===== */
+header.masthead{
+  border-bottom:2px solid var(--ink);
+  padding:56px 0 22px;
+}
+.mast-row{display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:14px;}
+.byline-tag{
+  font-family:'IBM Plex Mono', monospace;
+  font-size:12px;
+  letter-spacing:0.14em;
+  text-transform:uppercase;
+  color:var(--ink-soft);
+}
+h1.name{
+  font-family:'Fraunces', serif;
+  font-weight:600;
+  font-size:clamp(38px, 6vw, 62px);
+  margin:6px 0 4px;
+  letter-spacing:-0.01em;
+}
+.title-line{
+  font-family:'IBM Plex Mono', monospace;
+  font-size:14px;
+  color:var(--navy);
+  letter-spacing:0.02em;
+}
+.coords{
+  font-family:'IBM Plex Mono', monospace;
+  font-size:12px;
+  color:var(--ink-soft);
+  text-align:right;
+}
+
+nav.subnav{
+  display:flex; gap:26px;
+  padding:14px 0;
+  font-family:'IBM Plex Mono', monospace;
+  font-size:12.5px;
+  text-transform:uppercase;
+  letter-spacing:0.1em;
+}
+nav.subnav a{text-decoration:none; color:var(--ink-soft); border-bottom:1px solid transparent; padding-bottom:2px;}
+nav.subnav a:hover{color:var(--brick); border-color:var(--brick);}
+
+/* ===== About ===== */
+section.about{padding:52px 0 40px; border-bottom:1px solid var(--line);}
+.about-grid{display:grid; grid-template-columns:120px 1fr; gap:36px; align-items:start;}
+.about-label{
+  font-family:'IBM Plex Mono', monospace;
+  font-size:12px; letter-spacing:0.12em; text-transform:uppercase;
+  color:var(--brass); padding-top:6px;
+}
+.about-body p{margin:0 0 14px; font-size:17px; color:var(--ink);}
+.about-body p:last-child{margin-bottom:0;}
+.tags{margin-top:16px; display:flex; flex-wrap:wrap; gap:8px;}
+.tag{
+  font-family:'IBM Plex Mono', monospace;
+  font-size:11.5px;
+  border:1px solid var(--ink-soft);
+  color:var(--ink-soft);
+  padding:3px 9px;
+  border-radius:var(--radius);
+}
+@media (max-width:600px){.about-grid{grid-template-columns:1fr;}}
+
+/* ===== Dispatches (route line) ===== */
+section.dispatches{padding:48px 0 20px; position:relative;}
+.section-head{display:flex; justify-content:space-between; align-items:baseline; margin-bottom:34px;}
+h2.section-title{
+  font-family:'Fraunces', serif; font-weight:600; font-size:28px; margin:0;
+}
+.section-note{font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--ink-soft);}
+
+.route{position:relative; padding-left:34px;}
+.route::before{
+  content:"";
+  position:absolute; left:6px; top:6px; bottom:6px;
+  width:1px;
+  background:repeating-linear-gradient(to bottom, var(--brick) 0 6px, transparent 6px 12px);
+}
+.entry{position:relative; margin-bottom:44px;}
+.entry:last-child{margin-bottom:0;}
+.entry::before{
+  content:"";
+  position:absolute; left:-34px; top:6px;
+  width:11px; height:11px;
+  background:var(--paper);
+  border:2px solid var(--brick);
+  border-radius:50%;
+}
+.entry-meta{
+  font-family:'IBM Plex Mono', monospace;
+  font-size:11.5px;
+  color:var(--ink-soft);
+  text-transform:uppercase;
+  letter-spacing:0.08em;
+  display:flex; flex-wrap:wrap; gap:14px;
+  margin-bottom:8px;
+}
+.entry-meta span.loc{color:var(--navy); font-weight:500;}
+h3.entry-title{
+  font-family:'Fraunces', serif;
+  font-size:23px; font-weight:600; margin:0 0 10px;
+}
+.entry p{margin:0 0 12px; font-size:16px;}
+.entry p:last-child{margin-bottom:0;}
+.stamp{
+  display:inline-block; margin-top:10px;
+  font-family:'IBM Plex Mono', monospace;
+  font-size:10.5px; letter-spacing:0.1em; text-transform:uppercase;
+  color:var(--brass); border:1px solid var(--brass); padding:3px 8px; border-radius:var(--radius);
+}
+
+/* ===== Footer ===== */
+footer{
+  margin-top:64px; padding:30px 0 60px;
+  border-top:2px solid var(--ink);
+  font-family:'IBM Plex Mono', monospace;
+  font-size:12px; color:var(--ink-soft);
+  display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;
+}
+footer a{color:var(--ink-soft);}
+
+/* editable-content hint (visible only in source, not rendered) */
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="masthead">
+    <div class="mast-row">
+      <div>
+        <div class="byline-tag">Saha Günlüğü · Uluslararası Proje Gözlemleri</div>
+        <h1 class="name">Adınız Soyadınız</h1>
+        <div class="title-line">Siyaset Bilimi ve Uluslararası İlişkiler · Araştırmacı &amp; Proje Yürütücüsü</div>
+      </div>
+      <div class="coords">
+        SON GÜNCELLEME<br>
+        20.07.2026
+      </div>
+    </div>
+    <nav class="subnav">
+      <a href="#hakkinda">Hakkımda</a>
+      <a href="#dispatches">Saha Notları</a>
+      <a href="#iletisim">İletişim</a>
+    </nav>
+  </header>
+
+  <section class="about" id="hakkinda">
+    <div class="about-grid">
+      <div class="about-label">Hakkımda</div>
+      <div class="about-body">
+        <p>Uluslararası ilişkiler ve karşılaştırmalı siyaset alanında çalışıyor, yürüttüğüm araştırma projeleri kapsamında sıklıkla farklı ülkelere saha ziyaretleri gerçekleştiriyorum. Bu sayfa, o gezilerde edindiğim gözlem ve değerlendirmeleri akademik çevre dışındaki okuyucularla da paylaşmak için tuttuğum bir saha günlüğüdür.</p>
+        <p>Yazılar; kurumsal ziyaretler, saha görüşmeleri, konferanslar ve proje ortaklarıyla yapılan çalışmalar sırasında edinilen izlenimlere dayanır. Amaç, akademik literatürün ötesinde, yerinde gözleme dayalı ve okunabilir bir bakış sunmaktır.</p>
+        <div class="tags">
+          <span class="tag">Uluslararası İlişkiler</span>
+          <span class="tag">Saha Araştırması</span>
+          <span class="tag">Proje Yönetimi</span>
+          <span class="tag">Karşılaştırmalı Siyaset</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="dispatches" id="dispatches">
+    <div class="section-head">
+      <h2 class="section-title">Saha Notları</h2>
+      <div class="section-note">kronolojik sırayla · en yeni üstte</div>
+    </div>
+
+    <div class="route">
+
+      <article class="entry">
+        <div class="entry-meta"><span class="loc">Berlin, Almanya</span><span>Proje: [Proje Adı]</span><span>Mayıs 2026</span></div>
+        <h3 class="entry-title">Örnek Başlık: Kurumsal Ziyaretin Ardından İlk İzlenimler</h3>
+        <p>[Buraya gezi/ziyaret sırasında edindiğiniz gözlemleri yazın. Kurumsal görüşmeler, karşılaştığınız yaklaşım farklılıkları, dikkatinizi çeken uygulamalar gibi somut ayrıntılara yer verin.]</p>
+        <p>[İkinci paragraf — daha genel bir değerlendirme veya projenizin hedefleriyle bağlantı kurduğunuz kısım.]</p>
+        <span class="stamp">Saha Ziyareti</span>
+      </article>
+
+      <article class="entry">
+        <div class="entry-meta"><span class="loc">Tiflis, Gürcistan</span><span>Proje: [Proje Adı]</span><span>Mart 2026</span></div>
+        <h3 class="entry-title">Örnek Başlık: Yerel Paydaşlarla Görüşmeler</h3>
+        <p>[Bu bölüme görüşme yaptığınız kurum/kişilerden edindiğiniz izlenimleri, bölgesel bağlamı ve dikkatinizi çeken detayları ekleyin.]</p>
+        <span class="stamp">Saha Görüşmesi</span>
+      </article>
+
+      <article class="entry">
+        <div class="entry-meta"><span class="loc">Amman, Ürdün</span><span>Proje: [Proje Adı]</span><span>Ocak 2026</span></div>
+        <h3 class="entry-title">Örnek Başlık: Konferans Notları</h3>
+        <p>[Katıldığınız konferans veya çalıştaydan notlarınızı, tartışılan konuları ve kendi değerlendirmenizi buraya yazın.]</p>
+        <span class="stamp">Konferans</span>
+      </article>
+
+    </div>
+  </section>
+
+  <footer id="iletisim">
+    <div>© 2026 Adınız Soyadınız — Bu içerik yazarın kişisel gözlemlerini yansıtır.</div>
+    <div>iletisim [at] kurumunuz.edu.tr</div>
+  </footer>
+
+</div>
+</body>
+</html>
